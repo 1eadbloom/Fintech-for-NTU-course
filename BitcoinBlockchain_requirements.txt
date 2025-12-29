@@ -1,0 +1,368 @@
+complete the following project that can successfully run on gradescope: In this assignment, you’ll embark on a
+journey to explore the fascinating technical foundation behind Bitcoin and blockchain. Get ready
+to dive deep into the world of cryptography and understand how these groundbreaking
+technologies work at their core.
+Using the elliptic curve secp256k1, the same one employed by Bitcoin and Ethereum, you'll
+learn to work with fundamental concepts like elliptic curve arithmetic and the base point G
+defined in the standard. This is your chance to connect theory with real-world applications in the
+cryptocurrency ecosystem.
+Don’t worry if it feels complex at first; think of this as a puzzle waiting to be solved! Tackle the
+challenges step by step, experiment, and let your curiosity guide you. By the end, you'll not only
+deepen your understanding but also gain confidence in handling advanced cryptographic tools.
+Have fun, and enjoy it!
+The assignment package contains the following files:
+
+Assignment4.pdf: This Assignment specification.
+main.py: The testing framework for your reference only.
+mySubmission.py: The ONLY file you need to submit to the gradescope for grading.
+You are not allowed to import any additional package, or you will receive “0” grade for
+this assignment.
+Assignment Details:
+Please read this paragraph carefully. It can save you tremendous time on this Assignment.
+main.py is the main framework TA used for reference only. You don’t need to submit
+this file to gradescope.
+You can browse how we grade your submission on each Problem through main.py.
+Then, you can start to complete each corresponding function in mySubmission.py.
+Ex. python3 main.py your_private_key < testdata.txt
+This assignment is supposed to be completed by simply completing the predefined
+function body without designing any additional functions.
+You are encouraged to utilize TA hour to help you initialize your assignment. The TA,
+Wen Hsiao, who has office hours at 9am on Thursday is responsible for this assignment.
+TA has the responsibility to help you clarify the understanding of the assignment, and
+coach you to learn all necessary concepts on solving this assignment. TA has NO
+responsibility to assist you on the debugging of your assignment.
+The Problem Set (105%):
+Problem 0. (2%, realtime grading) Find the correct base point used in Bitcoin's public-key
+cryptography. Hint: See reference hints in code
+Problem 1. (2%, realtime grading) Evaluate 4G. Hint: Lecture slide p14
+Problem 2. (2%, realtime grading) Evaluate 5G. Hint: Lecture slide p14
+Problem 3. (9%, realtime grading) Evaluate Q = d
+G.
+Problem 4. (20%, post-grading with hidden data) Write a standard Double-and-Add algorithm
+mentioned during the class for scalar multiplications, and return the scalar
+multiplication result, and the number of doubles used and the number of additions
+used respectively when evaluating Q? Hint: Lecture slide p16
+Sample Input: 4 31
+Sample Output:
+6a245bf6dc698504c89a20cfded60853152b695336c28063b61c65cbd269e6b4 e022cf42c2bd4a708b3f5126f16a24ad8b33ba48d0423b6efd5e6348100d8a82 4 4
+Problem 5. (40%, post-grading with hidden data) Note that it is effortless to find −P from any P
+on a curve. If the addition of an inverse point is allowed, try your best to evaluate d
+G
+as fast as possible. Then, use the optimized Double-and-Add algorithm to compute
+arbitrary scalar multiplications. Hint: 31P = 2(2(2(2(2P)))) −P .
+Sample Input: 5 31
+Sample Output:
+6a245bf6dc698504c89a20cfded60853152b695336c28063b61c65cbd269e6b4 e022cf42c2bd4a708b3f5126f16a24ad8b33ba48d0423b6efd5e6348100d8a82 5 1
+Problem 6. (15%, post-grading with hidden data) Sign given Bitcoin transactions with a random
+number k and your private key. Hint: Lecture slide p31
+Sample Input: 6 4a5e1e4baab89f3a32518a88c31bc87f618f76673e2cc77ab2127b7afdeda33b
+Sample Output: Depends on the private key you used
+Problem 7. (15%, post-grading with hidden data) Verify a given digital signature with your
+public key. Hint: Lecture slide p32
+Sample Input: 7 signature_from_problem_6
+Sample Output: True
+Frequently Asked Questions (FAQ):
+Q1: Should I import other packages?
+A1: No. This assignment was designed without the need of non-build-in packages.
+Q2. Should the initial configuration in Problem 4 be calculated as one addition?
+A2. No. Please follow the convention in lecture slides.
+Q3: How can I test my program on my desktop?
+A3: echo [problem#] [test_input] [expected_output] | python main.py [private_key]
+For more information, please refer to main.py.
+Q4: Discussions on Problem 5.
+A4: Practically, the double operation is slightly faster than point addition, so the optimized
+number of ((double + addition) should be smaller or equal to the non-optimized one. If the
+equality holds, the algorithm using less point addition is better.
+Q5: What is the value range of d ?
+A5: d is a value under field Fp , so it should be ranged at [0,p).
+Q6: What 0*G is not (0,0)?
+A6: (0,0) is not a point on the Koblitz curve (secp256k1).
+0∗G point to the origin of Fp , denoted O. We call it zero point or point at infinity
+(ellipticcurve.INFINITY). For more information, please refer to lecture slide page 15.
+Q7: Which version of ecdsa package is used for grading?
+A7: We use ecdsa v0.19.0. However, only ellipticcurve.PointJacobi and ellipticcurve.INFINITY
+in this library are used. The version might not be an issue to this problem.
+Q8: What are the input and return types of sign_transaction() in Problem 6?
+A8: (int, int) = sign_transaction(int, str, callback function,
+callback function, callback method)
+Be noted that hashID is a hashed transaction ID. For more detailed information, please refer to
+the comments in main.py, including how your implemented function will be invoked.
+Q9: What is the meaning of PASS on Gradescope?
+A9: PASS means your result for this test data is correct.
+Q10: Is there any time constraint on this homework?
+A10: A 10-minute bond was set on the grading server. However, all problems in this assignment
+are supposed to be completed in 1 second. Time constraints should not be a concern in this
+assignment.
+Q11: Will the callback_randint be fixed to random.randint?
+A11: You can view it as fixed to random.randint. Actually, we might change it with another
+overridden function to know which random nonce you are using but keeping the same prototype
+of the callback function. Therefore, you can directly assume that it is just the
+random.randint.
+Q12: In Problem 5, when adding two points, is one of the points mandatory to be
+P or −P ?
+A12: No, we don't have this limitation. Problem 5 requests you to implement an optimal
+algorithm to calculate n∗P. Our optimized solution was considered the optimal. If you believe
+your solution is optimal(better) than the one grader uses but failed by the judge system, feel free
+to submit your code for regrading after the deadline. We will manually review your code and
+give you a bonus if the algorithm is proven correct. We hope this mechanism makes you feel at
+ease without worrying about the algorithm grader used. Just focus on the optimal solution as best
+as you can. :)
+Q13: Can you give me a sample and its corresponding optimization result?
+A13: 31P takes 4 doubles and 4 additions in the traditional double_and_add algorithm.
+However, the optimized algorithm takes only 5 doubles and 1 addition.
+As to the definition of "optimal," please refer to Q4 and Q12.
+
+considering the following files and adjusting the code fulfilling the gradescope:
+main.py:
+from mySubmission import compute4G
+from mySubmission import compute5G
+from mySubmission import double_and_add
+from mySubmission import optimized_double_and_add
+from mySubmission import GetCurveParameters
+from mySubmission import sign_transaction
+from mySubmission import verify_signature
+import sys
+import random
+from ecdsa import ellipticcurve
+
+TA_TEST_DATA=0
+
+def getCurve():
+_p, _a, _b, _Gx, _Gy, _Gz, _n, _h = GetCurveParameters()
+return ellipticcurve.CurveFp(_p, _a, _b, _h)
+
+def getG():
+_p, _a, _b, _Gx, _Gy, _Gz, _n, _h = GetCurveParameters()
+curve = getCurve()
+G = ellipticcurve.PointJacobi(curve, _Gx, _Gy, _Gz, _n, generator=True)
+return G
+
+def getINFINITY():
+return ellipticcurve.INFINITY
+
+def getN():
+_p, _a, _b, _Gx, _Gy, _Gz, _n, _h = GetCurveParameters()
+return _n
+
+def point_to_hex(point):
+"""Convert PointJacobi to hex format."""
+if point == ellipticcurve.INFINITY:
+return "INFINITY"
+return f"{point.x().to_bytes(32, 'big').hex()} {point.y().to_bytes(32, 'big').hex()}"
+
+def Problem0():
+G = getG()
+print(point_to_hex(G))
+
+def Problem1():
+#print("Problem 1: Evaluate 4G")
+point_4G = compute4G(getG(), getINFINITY)
+#point_4G, _, _ = double_and_add(4, G, getINFINITY)
+print(f"{point_to_hex(point_4G)}")
+
+def Problem2():
+#print("Problem 2: Evaluate 5G")
+point_5G = compute5G(getG(), getINFINITY)
+#point_5G, _, _ = double_and_add(5, G, getINFINITY)
+print(f"{point_to_hex(point_5G)}")
+
+def Problem3():
+#print("Problem 3: Evaluate Q = d G")
+point_dG, _, _ = double_and_add(TA_TEST_DATA, getG(), getINFINITY)
+print(f"{point_to_hex(point_dG)}")
+
+def Problem4(indata):
+#print("Problem 4: Standard Double-And-Add algorithm
+result_dG, num_doubles, num_additions = double_and_add(int(indata), getG(), getINFINITY)
+print(f"{point_to_hex(result_dG)} {num_doubles} {num_additions}")
+
+def Problem5(indata):
+#print("Problem 5: Optimized Double And Add (#Doubles, #Addiotns)")
+opt_result_dG, opt_num_doubles, opt_num_additions = optimized_double_and_add(int(indata), getG(), getINFINITY)
+print(f"{point_to_hex(opt_result_dG)} {opt_num_doubles} {opt_num_additions}")
+
+def Problem6(private_key, transaction_hashID):
+#print("Problem 6: Sign Transaction")
+
+text
+
+# https://www.blockchain.com/explorer/transactions/btc/4a5e1e4baab89f3a32518a88c31bc87f618f76673e2cc77ab2127b7afdeda33b
+#transaction_hashID = "4a5e1e4baab89f3a32518a88c31bc87f618f76673e2cc77ab2127b7afdeda33b"
+signature = sign_transaction(private_key, transaction_hashID, getG, getN, random.randint)
+print(f"{signature[0]:x} {signature[1]:x}")
+Problem 7: Verify the digital signature with the public key Q
+def Problem7(private_key, indata):
+#print("Problem 7: Verify Transaction")
+
+text
+
+transaction_hashID = indata[0]
+r = int(indata[1], 16)
+s = int(indata[2], 16)
+
+# https://www.blockchain.com/explorer/transactions/btc/4a5e1e4baab89f3a32518a88c31bc87f618f76673e2cc77ab2127b7afdeda33b
+#transaction_hashID = "4a5e1e4baab89f3a32518a88c31bc87f618f76673e2cc77ab2127b7afdeda33b"
+
+#r = int("f9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f9", 16)
+#s = int("8d89a38eb73d9528e4c1432f88ab9e3a16b4d23f333be3f88a4ce6167c019066", 16)
+signature = (r, s)
+public_key = private_key * getG()
+
+# Verify the signature
+is_valid = verify_signature(public_key, transaction_hashID, signature,  getG, getN, getINFINITY)
+print(f"{is_valid}")
+def main():
+lineinfo = sys.stdin.read().strip().split()
+problem = int(lineinfo[0])
+#print(f"problem: {problem}")
+match problem:
+case 0:
+Problem0()
+case 1:
+Problem1()
+case 2:
+Problem2()
+case 3:
+Problem3()
+case 4:
+# public data: TA_TEST_DATA
+# hidden data: undisclosed
+indata = lineinfo[1]
+outdata = lineinfo[2:]
+#indata = TA_TEST_DATA
+#print(f"indata: {indata}")
+#print(f"outdata: {outdata}")
+Problem4(indata)
+case 5:
+# public data: TA_TEST_DATA
+# hidden data: undisclosed
+indata = lineinfo[1]
+outdata = lineinfo[2:]
+#indata = TA_TEST_DATA
+#print(f"indata: {indata}")
+#print(f"outdata: {outdata}")
+Problem5(indata)
+case 6:
+# public data: "4a5e1e4baab89f3a32518a88c31bc87f618f76673e2cc77ab2127b7afdeda33b"
+# hidden data: undisclosed
+indata = lineinfo[1]
+outdata = lineinfo[2:]
+#indata = "4a5e1e4baab89f3a32518a88c31bc87f618f76673e2cc77ab2127b7afdeda33b"
+#print(f"indata: {indata}")
+#print(f"outdata: {outdata}")
+Problem6(TA_TEST_DATA, indata)
+case 7:
+# public data: "4a5e1e4baab89f3a32518a88c31bc87f618f76673e2cc77ab2127b7afdeda33b"
+# hidden data: undisclosed
+indata = lineinfo[1:4]
+outdata = lineinfo[4:]
+#indata = ["4a5e1e4baab89f3a32518a88c31bc87f618f76673e2cc77ab2127b7afdeda33b",
+# "f9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f9",
+# "8d89a38eb73d9528e4c1432f88ab9e3a16b4d23f333be3f88a4ce6167c019066"]
+#print(f"indata: {indata}")
+#print(f"outdata: {outdata}")
+Problem7(TA_TEST_DATA, indata)
+case _:
+print("ERROR")
+
+if name == "main":
+TA_TEST_DATA=int(sys.argv[1])
+main()
+
+mySubmission.py:
+#############################################################
+
+Problem 0: Find base point
+def GetCurveParameters():
+# Certicom secp256-k1
+# Hints: https://en.bitcoin.it/wiki/Secp256k1
+_p = 0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFEFFFFFC2F
+_a = 0x0000000000000000000000000000000000000000000000000000000000000000
+_b = 0x0000000000000000000000000000000000000000000000000000000000000007
+_Gx = 0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+_Gy = 0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+_Gz = 0x0000000000000000000000000000000000000000000000000000000000000001
+_n = 0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFEBAAEDCE6AF48A03BBFD25E8CD0364141
+_h = 0x01
+return _p, _a, _b, _Gx, _Gy, _Gz, _n, _h
+
+#############################################################
+
+Problem 1: Evaluate 4G
+def compute4G(G, callback_get_INFINITY):
+"""Compute 4G"""
+
+text
+
+""" Your code here """
+result = callback_get_INFINITY()
+return result
+#############################################################
+
+Problem 2: Evaluate 5G
+def compute5G(G, callback_get_INFINITY):
+"""Compute 5G"""
+
+text
+
+""" Your code here """
+result = callback_get_INFINITY()
+return result
+#############################################################
+
+Problem 3: Evaluate dG
+Problem 4: Double-and-Add algorithm
+def double_and_add(n, point, callback_get_INFINITY):
+"""Calculate n * point using the Double-and-Add algorithm."""
+
+text
+
+""" Your code here """
+result = callback_get_INFINITY()
+num_doubles = 0
+num_additions = 0
+
+return result, num_doubles, num_additions
+#############################################################
+
+Problem 5: Optimized Double-and-Add algorithm
+def optimized_double_and_add(n, point, callback_get_INFINITY):
+"""Optimized Double-and-Add algorithm that simplifies sequences of consecutive 1's."""
+
+text
+
+""" Your code here """
+result = callback_get_INFINITY()
+num_doubles = 0
+num_additions = 0
+
+return result, num_doubles, num_additions
+#############################################################
+
+Problem 6: Sign a Bitcoin transaction with a random k and private key d
+def sign_transaction(private_key, hashID, callback_getG, callback_get_n, callback_randint):
+"""Sign a bitcoin transaction using the private key."""
+
+text
+
+""" Your code here """
+G = callback_getG()
+n = callback_get_n()
+signature = callback_randint()
+
+return signature
+##############################################################
+
+Step 7: Verify the digital signature with the public key Q
+def verify_signature(public_key, hashID, signature, callback_getG, callback_get_n, callback_get_INFINITY):
+"""Verify the digital signature."""
+
+text
+
+""" Your code here """
+G = callback_getG()
+n = callback_get_n()
+infinity_point = callback_get_INFINITY()
+is_valid_signature = TRUE if callback_get_n() > 0 else FALSE
+
+return is_valid_signature
